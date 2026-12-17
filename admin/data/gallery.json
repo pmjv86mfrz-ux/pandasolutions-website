@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "image": "/images/gallery/logo.png",
+      "category": "Other"
+    },
+    {
+      "image": "/images/gallery/promo-products.jpg",
+      "category": "Branded Merch"
+    },
+    {
+      "image": "/images/gallery/work-van.jpg",
+      "category": "Other"
+    },
+    {
+      "image": "/images/gallery/work-tshirt.jpg",
+      "category": "Branded Merch"
+    },
+    {
+      "image": "/images/gallery/work-concept-2.jpg",
+      "category": "Branded Merch"
+    },
+    {
+      "image": "/images/gallery/work-large-format.jpg",
+      "category": "Banners"
+    },
+    {
+      "image": "/images/gallery/work-signage.jpg",
+      "category": "Banners"
+    }
+  ]
+}
