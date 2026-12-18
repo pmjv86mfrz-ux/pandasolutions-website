@@ -31,6 +31,10 @@
     {
       "image": "/images/gallery/img_2315.jpeg",
       "category": "Business Cards"
+    },
+    {
+      "category": "Other",
+      "image": "/images/gallery/img_2314.jpeg"
     }
   ]
 }
