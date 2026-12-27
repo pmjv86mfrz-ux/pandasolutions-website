@@ -6,34 +6,34 @@
     },
     {
       "image": "/images/gallery/promo-products.jpg",
-      "category": "Branded Merch"
+      "category": "Clothing"
     },
     {
       "image": "/images/gallery/work-van.jpg",
-      "category": "Other"
+      "category": "Vehicle branding"
     },
     {
       "image": "/images/gallery/work-tshirt.jpg",
-      "category": "Branded Merch"
+      "category": "Clothing"
     },
     {
       "image": "/images/gallery/work-concept-2.jpg",
-      "category": "Branded Merch"
+      "category": "Vehicle branding"
     },
     {
       "image": "/images/gallery/work-large-format.jpg",
-      "category": "Banners"
+      "category": "Banners & signage"
     },
     {
       "image": "/images/gallery/work-signage.jpg",
-      "category": "Banners"
+      "category": "Banners & signage"
     },
     {
       "image": "/images/gallery/img_2315.jpeg",
-      "category": "Business Cards"
+      "category": "Vehicle branding"
     },
     {
-      "category": "Other",
+      "category": "Vehicle branding",
       "image": "/images/gallery/img_2314.jpeg"
     }
   ]
