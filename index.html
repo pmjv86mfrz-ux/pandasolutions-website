@@ -109,33 +109,130 @@ function init(c){
 }});
 })();
 </script>
- <script>
+ 
+<script>
 fetch('/admin/data/gallery.json')
-  .then(response => response.json())
+  .then(response => {
+    if (!response.ok) throw new Error('Could not load gallery');
+    return response.json();
+  })
   .then(data => {
-    const section = document.querySelector('#gallery .wrap');
-    if (!section) return;
+    const categoryMap = {
+      'Clothing': 0,
+      'Mugs, plates & bottles': 1,
+      'Trophies & plaques': 2,
+      'Badges & certificates': 3,
+      'Banners & signage': 4,
+      'Vehicle branding': 5,
+      'Our shop': 6,
 
-    section.querySelectorAll('.tabs, .panel').forEach(el => el.remove());
+      'Business Cards': 0,
+      'Flyers': 0,
+      'Branded Merch': 0,
+      'Banners': 4,
+      'Other': 6
+    };
 
-    const grid = document.createElement('div');
-    grid.className = 'gallery-grid';
+    // Remove CMS photos from a previous loading, if any.
+    document.querySelectorAll('[data-cms-gallery="true"]')
+      .forEach(photo => photo.remove());
 
-    data.items.forEach(item => {
-      const card = document.createElement('div');
-      card.className = 'photo-slot';
+    (data.items || []).forEach(item => {
+      const panelIndex = categoryMap[item.category];
+      if (panelIndex === undefined || !item.image) return;
+
+      const panel = document.querySelector(
+        '#gallery .panel[data-panel="' + panelIndex + '"]'
+      );
+      if (!panel) return;
+
+      const track = panel.querySelector('.track');
+      if (!track) return;
+
+      const slide = document.createElement('figure');
+      slide.className = 'slide';
+      slide.setAttribute('data-cms-gallery', 'true');
+
       const img = document.createElement('img');
       img.src = item.image;
-      img.alt = item.category || 'P AND A SOLUTIONS work';
+      img.alt = item.category + ' - P AND A SOLUTIONS';
       img.loading = 'lazy';
-      img.style.cssText = 'width:100%;height:220px;object-fit:cover;border-radius:10px';
-      card.appendChild(img);
-      grid.appendChild(card);
+
+      slide.appendChild(img);
+      track.appendChild(slide);
     });
 
-    section.appendChild(grid);
+    // Refresh slideshow dots and navigation.
+    document.querySelectorAll('#gallery .carousel').forEach(carousel => {
+      const track = carousel.querySelector('.track');
+      const dots = carousel.querySelector('.dots');
+      if (!track || !dots) return;
+
+      dots.innerHTML = '';
+
+      const slides = Array.from(track.children);
+
+      slides.forEach((slide, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', 'Go to photo ' + (index + 1));
+
+        dot.addEventListener('click', () => {
+          track.scrollTo({
+            left: slide.offsetLeft - track.offsetLeft,
+            behavior: 'smooth'
+          });
+        });
+
+        dots.appendChild(dot);
+      });
+
+      function updateDots() {
+        let active = 0;
+        let distance = Infinity;
+
+        slides.forEach((slide, index) => {
+          const currentDistance = Math.abs(
+            slide.offsetLeft - track.offsetLeft - track.scrollLeft
+          );
+
+          if (currentDistance < distance) {
+            distance = currentDistance;
+            active = index;
+          }
+        });
+
+        Array.from(dots.children).forEach((dot, index) => {
+          dot.classList.toggle('active', index === active);
+          dot.setAttribute('aria-current', index === active ? 'true' : 'false');
+        });
+      }
+
+      track.addEventListener('scroll', updateDots, { passive: true });
+
+      const previous = carousel.querySelector('.car-prev');
+      const next = carousel.querySelector('.car-next');
+
+      if (previous) {
+        previous.onclick = () => {
+          track.scrollBy({
+            left: -track.clientWidth,
+            behavior: 'smooth'
+          });
+        };
+      }
+
+      if (next) {
+        next.onclick = () => {
+          track.scrollBy({
+            left: track.clientWidth,
+            behavior: 'smooth'
+          });
+        };
+      }
+
+      updateDots();
+    });
   })
   .catch(error => console.error('Gallery loading error:', error));
 </script>
-
-
