@@ -20,4 +20,4 @@ collections:
             widget: "list"
             fields:
               - { label: "Photo", name: "image", widget: "image" }
-              - { label: "Category", name: "category", widget: "select", options: ["Business Cards", "Flyers", "Branded Merch", "Banners", "Other"] }
+              - { label: "Category", name: "category", widget: "select", options: ["Clothing", "Mugs, plates & bottles", "Trophies & plaques", "Badges & certificates", "Banners & signage", "Vehicle branding", "Our shop"]
