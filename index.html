@@ -109,5 +109,33 @@ function init(c){
 }});
 })();
 </script>
+ <script>
+fetch('/admin/data/gallery.json')
+  .then(response => response.json())
+  .then(data => {
+    const section = document.querySelector('#gallery .wrap');
+    if (!section) return;
+
+    section.querySelectorAll('.tabs, .panel').forEach(el => el.remove());
+
+    const grid = document.createElement('div');
+    grid.className = 'gallery-grid';
+
+    data.items.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'photo-slot';
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.alt = item.category || 'P AND A SOLUTIONS work';
+      img.loading = 'lazy';
+      img.style.cssText = 'width:100%;height:220px;object-fit:cover;border-radius:10px';
+      card.appendChild(img);
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+  })
+  .catch(error => console.error('Gallery loading error:', error));
+</script>
 
 
