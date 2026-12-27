@@ -19,5 +19,14 @@ collections:
             name: "items"
             widget: "list"
             fields:
-              - { label: "Photo", name: "image", widget: "image" }
-              - { label: "Category", name: "category", widget: "select", options: ["Clothing", "Mugs, plates & bottles", "Trophies & plaques", "Badges & certificates", "Banners & signage", "Vehicle branding", "Our shop"]
+              - { label: "Photo", name: "image", widget: "              - label: "Category"
+                name: "category"
+                widget: "select"
+                options:
+                  - "Clothing"
+                  - "Mugs, plates & bottles"
+                  - "Trophies & plaques"
+                  - "Badges & certificates"
+                  - "Banners & signage"
+                  - "Vehicle branding"
+                  - "Our shop"
