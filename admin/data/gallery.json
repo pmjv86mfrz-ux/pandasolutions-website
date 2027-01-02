@@ -2,7 +2,7 @@
   "items": [
     {
       "image": "/images/gallery/logo.png",
-      "category": "Other"
+      "category": "Badges & certificates"
     },
     {
       "image": "/images/gallery/promo-products.jpg",
@@ -31,6 +31,10 @@
     {
       "image": "/images/gallery/img_2102.jpeg",
       "category": "Vehicle branding"
+    },
+    {
+      "image": "/images/gallery/1003676521.jpg",
+      "category": "Badges & certificates"
     }
   ]
 }
